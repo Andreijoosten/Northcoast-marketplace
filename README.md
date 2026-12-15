@@ -1,0 +1,70 @@
+# North coast property marketplace (website MVP)
+
+A bilingual (Spanish/English) website for buying and renting property in Puerto Plata, Sosúa and Cabarete.
+The brand name **"Costa Norte" is a placeholder**: change it in `src/config/brand.ts`.
+
+## What's in the MVP
+
+- **Home page** with quick search, latest listings, towns and calls to action.
+- **Search** with filters: buy/rent, town and neighbourhood, property type, price (in US$, with RD$ listings converted),
+  bedrooms, built and lot size, amenities, "certificate of title only", keyword, and sorting.
+- **Listing page**: photo gallery, key facts, rooms, costs, amenities, map, a "Before you call" trust panel
+  (title status, title in seller's name, CONFOTUR, last confirmed date), WhatsApp contact and sharing to WhatsApp/Facebook.
+- **Agent accounts**: sign up, log in, profile (name, agency, WhatsApp, languages).
+- **Post a listing** from a phone or computer: photos first (resized on the device before upload), location,
+  the facts (m², bedrooms, kitchen, living/dining, price and currency, title status, costs, amenities), and a description in
+  Spanish and/or English. Agents can save drafts, edit, mark as under offer/sold/rented, confirm "still available", and delete.
+- **Seller toolkit** ("Sell it yourself"): the steps of a DR sale, a list of standard agreements (to be drafted by a lawyer),
+  a placeholder for the lawyer/notary directory, and six ready-to-copy AI prompts.
+- **Preview mode**: without database settings, the site runs with 8 fictional sample listings so it can be shown before launch.
+
+Not in this first version (planned next): map search, AI-written descriptions, phone/SMS login, saved searches and alerts,
+admin moderation and duplicate detection, bulk CSV upload, short-term rentals.
+
+## Setting it up (one time, about 20 minutes)
+
+### 1. Supabase (database, logins and photo storage)
+
+1. Create a free account at [supabase.com](https://supabase.com) and click **New project**. Pick a region close to the DR (for example *East US*).
+2. Open **SQL Editor > New query**, paste the whole file [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql), and click **Run**. It creates the tables, the security rules and the photo storage.
+3. Open **Authentication > URL Configuration** and set **Site URL** to your website address (your Vercel address until you have a domain).
+   Under **Redirect URLs** add `https://YOUR-SITE/auth/callback`.
+4. Open **Project Settings > API Keys** and copy the **Project URL** and the **publishable key**. Never share the *secret* key.
+
+### 2. Vercel (hosting)
+
+1. Create a free account at [vercel.com](https://vercel.com) with your GitHub login, click **Add New > Project**, and import this repository.
+2. Before clicking **Deploy**, open **Environment Variables** and add the three values from [`.env.example`](.env.example):
+   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL`.
+   If you add or change them later, redeploy (Deployments > ⋯ > Redeploy) because they are built into the site.
+3. Click **Deploy**. Every change merged on GitHub then goes live automatically.
+
+Without step 2 the site still deploys, in preview mode with sample listings.
+
+## Changing things yourself
+
+| To change | Edit |
+| --- | --- |
+| Brand name, tagline, contact email, WhatsApp, peso exchange rate | `src/config/brand.ts` |
+| Towns, neighbourhoods, property types, amenities, title statuses | `src/config/listing-options.ts` |
+| Any website text | `src/i18n/en.ts` (English) and `src/i18n/es.ts` (Spanish) |
+| Seller toolkit steps, agreements, AI prompts | `src/content/toolkit.ts` |
+| Colours | top of `src/app/globals.css` |
+
+## For developers
+
+Next.js 16 (App Router, Cache Components) + Supabase (`@supabase/ssr`), Tailwind CSS 4, TypeScript.
+
+```bash
+npm install
+cp .env.example .env.local   # optional; leave empty for preview mode
+npm run dev                  # http://localhost:3000
+npm run build && npm run lint
+```
+
+- Routes live under `src/app/[lang]/` (`es` and `en`); `src/proxy.ts` picks the language and refreshes the Supabase session.
+- Public reads (`src/lib/data.ts`) are cached with `"use cache"` and tagged `listings`; server actions call `updateTag("listings")`.
+- Row-level security in the migration makes sure agents can only change their own listings, photos and profile.
+- To test against a local database: `npx supabase init`, copy the migration into `supabase/migrations/`, `npx supabase start`,
+  and put the printed API URL and publishable key in `.env.local`.
+- Before public launch: have a developer do a security review, and a DR lawyer review the toolkit text and agreement templates.
