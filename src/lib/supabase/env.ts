@@ -3,9 +3,13 @@
  * When they are missing, the site runs in "demo mode" with sample listings,
  * so it can be previewed before the database exists.
  */
-export const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+// Tolerate common copy-paste slips: spaces, a trailing slash, or the "/rest/v1" API path.
+export const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")
+  .trim()
+  .replace(/\/(rest|auth)\/v1\/?$/, "")
+  .replace(/\/+$/, "");
 export const supabaseKey =
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "";
+  (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "").trim();
 
 export const isDemoMode = !supabaseUrl || !supabaseKey;
 
