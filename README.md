@@ -45,6 +45,20 @@ duplicate detection, bulk CSV upload, short-term rentals.
 
 Without step 2 the site still deploys, in preview mode with sample listings.
 
+## Sign-up emails from your own domain (recommended)
+
+Supabase's built-in email only sends a few emails per hour, so new sign-ups can hit "email rate limit exceeded". Send them through Resend instead (free: 3,000 emails a month, 100 a day):
+
+1. Create an account at [resend.com](https://resend.com), go to **Domains > Add domain**, enter `northcoastcasas.com`, then click **Auto Configure** (it adds the DNS records in Vercel for you) and wait until the domain shows **Verified**.
+2. In Resend, go to **API Keys > Create API key** (permission: Sending access) and copy the key (starts with `re_`).
+3. In Supabase, go to **Authentication > Emails > SMTP Settings**, switch on **Enable custom SMTP** and enter: sender email `no-reply@northcoastcasas.com`, sender name `Costa Norte Casas`, host `smtp.resend.com`, port `465`, username `resend`, password = the API key. Save.
+4. Still in Supabase, open **Authentication > Emails > Templates > Confirm signup**, set the subject to `Confirma tu cuenta / Confirm your account · Costa Norte Casas` and paste [`supabase/templates/confirm-signup.html`](supabase/templates/confirm-signup.html) into the message body. Save.
+5. Optional: in **Authentication > Rate Limits**, raise "emails sent per hour" (30 by default with custom SMTP).
+
+## Legal pages
+
+Draft Terms of Use and Privacy Policy (Spanish and English) are in `src/content/legal.ts` and shown at `/terms` and `/privacy`. They are marked as drafts until a Dominican lawyer reviews them. Fill in the owning company in `legalEntity` in `src/config/brand.ts`.
+
 ## Google Analytics (optional)
 
 1. At [analytics.google.com](https://analytics.google.com), create a GA4 property with a **Web** data stream for `https://northcoastcasas.com` and copy its **Measurement ID** (starts with `G-`).

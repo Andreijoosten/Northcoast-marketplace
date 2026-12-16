@@ -137,6 +137,19 @@ export function AuthForm({
         />
         {mode === "signup" && <p className="mt-1 text-xs text-slate-500">{t.passwordHint}</p>}
       </div>
+      {mode === "signup" && (
+        <p className="text-xs text-slate-600">
+          {t.agreeStart}{" "}
+          <Link className="underline" href={`/${lang}/terms`} target="_blank">
+            {getDictionary(lang).footer.terms}
+          </Link>{" "}
+          {t.agreeAnd}{" "}
+          <Link className="underline" href={`/${lang}/privacy`} target="_blank">
+            {getDictionary(lang).footer.privacy}
+          </Link>
+          .
+        </p>
+      )}
       {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       <button type="submit" disabled={busy || demo} className="btn-primary w-full">
         {busy ? t.working : mode === "login" ? t.loginButton : t.signupButton}

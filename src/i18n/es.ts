@@ -210,6 +210,8 @@ const es: Dictionary = {
     demoNotice:
       "Las cuentas están desactivadas en modo de vista previa. Funcionarán en cuanto se conecte la base de datos.",
     working: "Un momento…",
+    agreeStart: "Al crear una cuenta aceptas los",
+    agreeAnd: "y la",
   },
   dashboard: {
     title: "Mis anuncios",
@@ -330,6 +332,8 @@ const es: Dictionary = {
     disclaimer:
       "Los anuncios los publican agentes y propietarios. Verifica siempre el título con un abogado independiente antes de pagar un depósito.",
     contact: "Contacto",
+    terms: "Términos de Uso",
+    privacy: "Política de Privacidad",
   },
   notFound: "No se encontró esta página o anuncio.",
 };

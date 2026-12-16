@@ -4,7 +4,7 @@ import { getSitemapListings } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/listings", "/sell", "/agents"];
+  const pages = ["", "/listings", "/list", "/sell", "/agents", "/terms", "/privacy"];
   const listings = await getSitemapListings();
   const both = (path: string) => ({
     languages: Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`])),
