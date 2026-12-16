@@ -131,13 +131,13 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
     const { error } = await supabase.from("listings").update(row).eq("id", id).eq("owner_id", user.id);
     if (error) {
       console.error("update listing failed", error);
-      return { error: t.errorGeneric };
+      return { error: `${t.errorGeneric} (${error.message})` };
     }
   } else {
     const { data, error } = await supabase.from("listings").insert(row).select("id").single();
     if (error || !data) {
       console.error("insert listing failed", error);
-      return { error: t.errorGeneric };
+      return { error: `${t.errorGeneric}${error ? ` (${error.message})` : ""}` };
     }
     listingId = data.id;
   }
@@ -151,7 +151,7 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
       .insert(photos.map((storage_path, sort) => ({ listing_id: listingId, storage_path, sort })));
     if (error) {
       console.error("insert photos failed", error);
-      return { error: t.errorPhotos };
+      return { error: `${t.errorPhotos} (${error.message})` };
     }
   }
   const unused = (oldPhotos ?? []).map((p) => p.storage_path).filter((p) => !photos.includes(p));
