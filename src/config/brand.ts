@@ -13,7 +13,7 @@ export const brand = {
     es: "Casas y terrenos en la costa norte dominicana",
   },
   // Public contact shown in the footer and the "list with us" page.
-  contactEmail: "hello@example.com",
+  contactEmail: "andreijoosten@gmail.com",
   contactWhatsApp: "", // e.g. "18095551234" (country code, no + or spaces)
   // Used to show an approximate US dollar price for listings in pesos.
   // Update this every few weeks, or replace it with a live rate later.

@@ -27,6 +27,7 @@ admin moderation and duplicate detection, bulk CSV upload, short-term rentals.
 
 1. Create a free account at [supabase.com](https://supabase.com) and click **New project**. Pick a region close to the DR (for example *East US*).
 2. Open **SQL Editor > New query**, paste the whole file [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql), and click **Run**. It creates the tables, the security rules and the photo storage.
+   Then do the same with [`supabase/migrations/0002_grants_and_profile_backfill.sql`](supabase/migrations/0002_grants_and_profile_backfill.sql), which gives the website permission to use those tables.
 3. Open **Authentication > URL Configuration** and set **Site URL** to your website address (your Vercel address until you have a domain).
    Under **Redirect URLs** add `https://YOUR-SITE/auth/callback`.
 4. Open **Project Settings > API Keys** and copy the **Project URL** and the **publishable key**. Never share the *secret* key.
