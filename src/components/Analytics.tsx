@@ -84,6 +84,12 @@ export function Analytics({ lang }: { lang: Locale }) {
   );
 }
 
+/** True while the cookie notice is on screen, so other bottom banners can wait. */
+export function useCookieBannerShowing() {
+  const consent = useSyncExternalStore(subscribe, read, () => SERVER);
+  return !!GA_ID && consent === null;
+}
+
 /** Footer link that lets a visitor change their cookie choice. */
 export function CookieSettingsLink({ label }: { label: string }) {
   if (!GA_ID) return null;

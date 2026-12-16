@@ -55,6 +55,10 @@ Supabase's built-in email only sends a few emails per hour, so new sign-ups can 
 4. Still in Supabase, open **Authentication > Emails > Templates > Confirm signup**, set the subject to `Confirma tu cuenta / Confirm your account · Costa Norte Casas` and paste [`supabase/templates/confirm-signup.html`](supabase/templates/confirm-signup.html) into the message body. Save.
 5. Optional: in **Authentication > Rate Limits**, raise "emails sent per hour" (30 by default with custom SMTP).
 
+## Install on phones (PWA)
+
+The site can be installed like an app ("Add to Home Screen"): it has an app manifest, icons (`public/icons`, `src/app/apple-icon.png`) and a small service worker (`public/sw.js`) that shows an offline page when there is no connection. Phones get a small "Install the app" banner: a one-tap Install button on Android, and Share > Add to Home Screen steps on iPhone. "Not now" hides it for 30 days.
+
 ## Legal pages
 
 Draft Terms of Use and Privacy Policy (Spanish and English) are in `src/content/legal.ts` and shown at `/terms` and `/privacy`. Fill in the owning company in `legalEntity` in `src/config/brand.ts`.
