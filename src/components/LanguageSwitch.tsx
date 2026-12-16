@@ -9,8 +9,9 @@ export function LanguageSwitch({ lang, label }: { lang: Locale; label: string })
   const target = otherLocale(lang);
   const href = pathname.replace(/^\/(es|en)(?=\/|$)/, `/${target}`) + (search ? `?${search}` : "");
   return (
-    <Link href={href} hrefLang={target} className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 hover:bg-slate-100">
-      {label}
+    <Link href={href} hrefLang={target} aria-label={label} className="rounded-md px-2 py-1 text-sm font-medium text-slate-600 hover:bg-slate-100">
+      <span className="sm:hidden">{target.toUpperCase()}</span>
+      <span className="hidden sm:inline">{label}</span>
     </Link>
   );
 }

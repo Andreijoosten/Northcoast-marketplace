@@ -1,7 +1,7 @@
-# North coast property marketplace (website MVP)
+# DR North Coast property marketplace (website MVP)
 
 A bilingual (Spanish/English) website for buying and renting property in Puerto Plata, Sosúa and Cabarete.
-The brand name **"Costa Norte" is a placeholder**: change it in `src/config/brand.ts`.
+The brand name is **Costa Norte Casas** (northcoastcasas.com); change it in `src/config/brand.ts`.
 
 ## What's in the MVP
 

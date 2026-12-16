@@ -1,16 +1,16 @@
 /**
  * Brand settings.
  *
- * The brand name is still a placeholder. To rename the whole site, change the
+ * The brand name is Costa Norte Casas.
  * values below: every page, the header, the footer and the browser tab read
  * from this file.
  */
 export const brand = {
-  name: "Costa Norte",
+  name: "Costa Norte Casas",
   // Short line shown next to the logo and in search results.
   tagline: {
-    en: "Homes and land on the Dominican north coast",
-    es: "Casas y terrenos en la costa norte dominicana",
+    en: "Homes and land on the DR North Coast",
+    es: "Casas y terrenos en la Costa Norte de RD",
   },
   // Public contact shown in the footer and the "list with us" page.
   contactEmail: "andreijoosten@gmail.com",

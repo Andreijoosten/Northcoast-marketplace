@@ -90,8 +90,8 @@ export const aiPrompts: { title: Label; prompt: Label }[] = [
   {
     title: { en: "Write my listing in Spanish and English", es: "Escribe mi anuncio en español e inglés" },
     prompt: {
-      en: "Write a property listing for a [property type] in [neighbourhood, town] on the Dominican north coast. Facts: [bedrooms, bathrooms, m², lot size, price, title status, amenities such as pool, generator, cistern, ocean view, distance to the beach]. Give me a title of under 70 characters and a description of about 120 words, first in Spanish, then in English. Be accurate and specific, no exaggeration, and mention the title status.",
-      es: "Escribe un anuncio para un/a [tipo de propiedad] en [sector, pueblo] en la costa norte dominicana. Datos: [habitaciones, baños, m², solar, precio, situación del título, comodidades como piscina, planta, cisterna, vista al mar, distancia a la playa]. Dame un título de menos de 70 caracteres y una descripción de unas 120 palabras, primero en español y luego en inglés. Sé preciso y concreto, sin exagerar, y menciona la situación del título.",
+      en: "Write a property listing for a [property type] in [neighbourhood, town] on the DR North Coast. Facts: [bedrooms, bathrooms, m², lot size, price, title status, amenities such as pool, generator, cistern, ocean view, distance to the beach]. Give me a title of under 70 characters and a description of about 120 words, first in Spanish, then in English. Be accurate and specific, no exaggeration, and mention the title status.",
+      es: "Escribe un anuncio para un/a [tipo de propiedad] en [sector, pueblo] en la Costa Norte de RD. Datos: [habitaciones, baños, m², solar, precio, situación del título, comodidades como piscina, planta, cisterna, vista al mar, distancia a la playa]. Dame un título de menos de 70 caracteres y una descripción de unas 120 palabras, primero en español y luego en inglés. Sé preciso y concreto, sin exagerar, y menciona la situación del título.",
     },
   },
   {
@@ -104,8 +104,8 @@ export const aiPrompts: { title: Label; prompt: Label }[] = [
   {
     title: { en: "Prepare for a viewing", es: "Prepárate para una visita" },
     prompt: {
-      en: "I have a viewing of my [property type] in [town] with a [local / foreign] buyer. Give me a checklist to prepare the property, the documents to have ready (title, IPI receipts, plans), the questions buyers on the DR north coast usually ask (water, power backup, title, HOA), and good answers based on these facts: [facts].",
-      es: "Tengo una visita de mi [tipo de propiedad] en [pueblo] con un comprador [local / extranjero]. Dame una lista para preparar la propiedad, los documentos que debo tener listos (título, recibos del IPI, planos), las preguntas que suelen hacer los compradores en la costa norte (agua, planta eléctrica, título, mantenimiento) y buenas respuestas según estos datos: [datos].",
+      en: "I have a viewing of my [property type] in [town] with a [local / foreign] buyer. Give me a checklist to prepare the property, the documents to have ready (title, IPI receipts, plans), the questions buyers on the DR North Coast usually ask (water, power backup, title, HOA), and good answers based on these facts: [facts].",
+      es: "Tengo una visita de mi [tipo de propiedad] en [pueblo] con un comprador [local / extranjero]. Dame una lista para preparar la propiedad, los documentos que debo tener listos (título, recibos del IPI, planos), las preguntas que suelen hacer los compradores en la Costa Norte de RD (agua, planta eléctrica, título, mantenimiento) y buenas respuestas según estos datos: [datos].",
     },
   },
   {
