@@ -47,6 +47,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               {t.home.searchButton}
             </button>
           </form>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <p className="font-semibold text-slate-800">{t.home.wantToList}</p>
+            <div className="flex flex-wrap gap-2">
+              <Link href={`/${lang}/signup?type=owner`} className="btn bg-orange-500 text-white hover:bg-orange-600">
+                🏠 {t.home.ownerCta}
+              </Link>
+              <Link href={`/${lang}/signup?type=agent`} className="btn-secondary">
+                🏢 {t.home.agentCta}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
