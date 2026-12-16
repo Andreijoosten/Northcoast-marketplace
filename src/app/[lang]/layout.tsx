@@ -5,6 +5,7 @@ import { brand } from "@/config/brand";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { getDictionary, hasLocale, locales } from "@/i18n";
+import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: `${brand.name}: ${brand.tagline[lang]}`, template: `%s | ${brand.name}` },
     description: getDictionary(lang).meta.description,
     alternates: { languages: { es: "/es", en: "/en" } },

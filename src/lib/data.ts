@@ -166,3 +166,20 @@ export async function getMyListing(id: string): Promise<ListingWithPhotos | null
     .maybeSingle();
   return data ? withUrls(data as Row) : null;
 }
+
+/** Ids and update times of all public listings, for the sitemap. */
+export async function getSitemapListings(): Promise<{ id: string; updated_at: string }[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(LISTINGS_TAG);
+  if (isDemoMode) return demoListings.map((l) => ({ id: l.id, updated_at: l.updated_at }));
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("listings")
+    .select("id, updated_at")
+    .in("status", SEARCHABLE)
+    .order("updated_at", { ascending: false })
+    .limit(5000);
+  if (error) console.error("getSitemapListings failed", error);
+  return data ?? [];
+}
