@@ -21,7 +21,7 @@ const en = {
       "Preview mode: these are sample listings. Real listings appear once the database is connected.",
   },
   home: {
-    heroTitle: "Find your place on the north coast",
+    heroTitle: "Find your place on the DR North Coast",
     heroSubtitle:
       "Houses, villas, apartments and land in Puerto Plata, Sosúa and Cabarete, with the title status shown on every listing.",
     searchButton: "Search",
@@ -44,7 +44,7 @@ const en = {
         body: "A step-by-step guide to buying and selling in the DR, standard agreements and vetted local lawyers.",
       },
     ],
-    agentsTitle: "Are you an agent on the north coast?",
+    agentsTitle: "Are you an agent on the DR North Coast?",
     agentsBody: "List your properties for free as a founding partner and reach buyers in Spanish and English.",
     agentsButton: "List your properties",
     toolkitTitle: "Selling without an agent?",
@@ -52,7 +52,7 @@ const en = {
     toolkitButton: "Open the seller toolkit",
   },
   search: {
-    title: "Properties on the north coast",
+    title: "Properties on the DR North Coast",
     results: (n: number) => (n === 1 ? "1 property" : `${n} properties`),
     noResults: "No properties match these filters yet. Try widening your search.",
     filters: "Filters",
@@ -134,11 +134,11 @@ const en = {
   toolkit: {
     title: "Sell it yourself",
     intro:
-      "Everything you need to sell or rent out a property on the north coast: the steps of a DR sale, standard agreements, local professionals, and AI prompts that do the writing for you.",
+      "Everything you need to sell or rent out a property on the DR North Coast: the steps of a DR sale, standard agreements, local professionals, and AI prompts that do the writing for you.",
     stepsTitle: "How a property sale works in the Dominican Republic",
     prosTitle: "Local lawyers, notaries and surveyors",
     prosIntro:
-      "We are building a directory of vetted north-coast professionals, checked against the Colegio de Abogados register, with languages spoken and fixed-fee packages.",
+      "We are building a directory of vetted DR North Coast professionals, checked against the Colegio de Abogados register, with languages spoken and fixed-fee packages.",
     prosComing: "Directory coming soon. Are you a lawyer, notary or surveyor? Get in touch to be listed.",
     agreementsTitle: "Standard agreements",
     agreementsIntro:
@@ -155,7 +155,7 @@ const en = {
   agents: {
     title: "List your properties with us",
     intro:
-      "We are inviting north-coast agencies to join as founding partners. Your listings appear in Spanish and English, with your name, logo and WhatsApp on every page.",
+      "We are inviting DR North Coast agencies to join as founding partners. Your listings appear in Spanish and English, with your name, logo and WhatsApp on every page.",
     benefits: [
       "Free premium listings for 12 months for founding partners",
       "Post a listing from your phone in a few minutes, photos first",

@@ -21,7 +21,7 @@ const es: Dictionary = {
       "Modo de vista previa: estos son anuncios de ejemplo. Los anuncios reales aparecerán cuando se conecte la base de datos.",
   },
   home: {
-    heroTitle: "Encuentra tu lugar en la costa norte",
+    heroTitle: "Encuentra tu lugar en la Costa Norte de RD",
     heroSubtitle:
       "Casas, villas, apartamentos y terrenos en Puerto Plata, Sosúa y Cabarete, con la situación del título en cada anuncio.",
     searchButton: "Buscar",
@@ -44,7 +44,7 @@ const es: Dictionary = {
         body: "Una guía paso a paso para comprar y vender en RD, contratos modelo y abogados locales verificados.",
       },
     ],
-    agentsTitle: "¿Eres agente en la costa norte?",
+    agentsTitle: "¿Eres agente en la Costa Norte de RD?",
     agentsBody: "Publica tus propiedades gratis como socio fundador y llega a compradores en español e inglés.",
     agentsButton: "Publica tus propiedades",
     toolkitTitle: "¿Vendes sin agente?",
@@ -52,7 +52,7 @@ const es: Dictionary = {
     toolkitButton: "Abrir la guía para vendedores",
   },
   search: {
-    title: "Propiedades en la costa norte",
+    title: "Propiedades en la Costa Norte de RD",
     results: (n: number) => (n === 1 ? "1 propiedad" : `${n} propiedades`),
     noResults: "Todavía no hay propiedades con estos filtros. Prueba ampliar la búsqueda.",
     filters: "Filtros",
@@ -134,11 +134,11 @@ const es: Dictionary = {
   toolkit: {
     title: "Vende tú mismo",
     intro:
-      "Todo lo que necesitas para vender o alquilar una propiedad en la costa norte: los pasos de una venta en RD, contratos modelo, profesionales locales y prompts de IA que redactan por ti.",
+      "Todo lo que necesitas para vender o alquilar una propiedad en la Costa Norte de RD: los pasos de una venta en RD, contratos modelo, profesionales locales y prompts de IA que redactan por ti.",
     stepsTitle: "Cómo funciona la venta de una propiedad en República Dominicana",
     prosTitle: "Abogados, notarios y agrimensores locales",
     prosIntro:
-      "Estamos creando un directorio de profesionales verificados de la costa norte, comprobados en el registro del Colegio de Abogados, con idiomas y paquetes de tarifa fija.",
+      "Estamos creando un directorio de profesionales verificados de la Costa Norte de RD, comprobados en el registro del Colegio de Abogados, con idiomas y paquetes de tarifa fija.",
     prosComing: "Directorio próximamente. ¿Eres abogado, notario o agrimensor? Escríbenos para aparecer.",
     agreementsTitle: "Contratos modelo",
     agreementsIntro:
@@ -155,7 +155,7 @@ const es: Dictionary = {
   agents: {
     title: "Publica tus propiedades con nosotros",
     intro:
-      "Invitamos a las agencias de la costa norte a unirse como socios fundadores. Tus anuncios aparecen en español e inglés, con tu nombre, logo y WhatsApp en cada página.",
+      "Invitamos a las agencias de la Costa Norte de RD a unirse como socios fundadores. Tus anuncios aparecen en español e inglés, con tu nombre, logo y WhatsApp en cada página.",
     benefits: [
       "Anuncios premium gratis durante 12 meses para socios fundadores",
       "Publica un anuncio desde tu celular en pocos minutos, empezando por las fotos",
