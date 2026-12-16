@@ -291,6 +291,13 @@ const en = {
     errorGeneric: "Something went wrong saving the listing. Please try again.",
     errorPhotos: "One or more photos could not be uploaded. Please try again.",
   },
+  cookies: {
+    title: "Cookies",
+    text: "We use Google Analytics cookies to see how many people visit the site and which pages help them. Is that OK?",
+    accept: "Accept",
+    decline: "No thanks",
+    settings: "Cookie settings",
+  },
   footer: {
     rights: "All rights reserved.",
     disclaimer:

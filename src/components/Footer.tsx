@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/Analytics";
 import { brand } from "@/config/brand";
 import { towns } from "@/config/listing-options";
 import { getDictionary, type Locale } from "@/i18n";
@@ -39,6 +40,9 @@ export function Footer({ lang }: { lang: Locale }) {
           </a>
           <p className="mt-6 text-xs">
             © {brand.name}. {t.footer.rights}
+          </p>
+          <p className="mt-1 text-xs">
+            <CookieSettingsLink label={t.cookies.settings} />
           </p>
         </div>
       </div>

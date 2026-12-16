@@ -44,6 +44,13 @@ duplicate detection, bulk CSV upload, short-term rentals.
 
 Without step 2 the site still deploys, in preview mode with sample listings.
 
+## Google Analytics (optional)
+
+1. At [analytics.google.com](https://analytics.google.com), create a GA4 property with a **Web** data stream for `https://northcoastcasas.com` and copy its **Measurement ID** (starts with `G-`).
+2. In Vercel, open the project > **Settings > Environment Variables**, add `NEXT_PUBLIC_GA_ID` with that ID, then redeploy (**Deployments** > ⋯ on the latest > **Redeploy**).
+
+Visitors see a small cookie notice and Analytics only loads after they click **Accept**. They can change their choice with **Cookie settings** in the footer.
+
 ## Removing bad listings (admin)
 
 Log in with the admin account and open **My listings > Admin** (or go to `/en/dashboard/admin`). On the **Listings** tab you can hide a listing (it disappears from the site but the agent keeps it), show it again, or delete it for good. On the **Accounts** tab you can suspend an account: all its listings disappear from the site and it can no longer post or edit until you lift the suspension. To make another person an admin, run this in the Supabase SQL Editor with their email:
