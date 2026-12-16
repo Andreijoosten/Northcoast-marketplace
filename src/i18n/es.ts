@@ -320,6 +320,13 @@ const es: Dictionary = {
     errorGeneric: "Algo salió mal al guardar el anuncio. Inténtalo de nuevo.",
     errorPhotos: "Una o más fotos no se pudieron subir. Inténtalo de nuevo.",
   },
+  install: {
+    title: "Instala la app de Costa Norte Casas",
+    body: "Agrégala a tu pantalla de inicio para abrirla con un toque. Gratis, sin tienda de apps.",
+    button: "Instalar",
+    later: "Ahora no",
+    iosStep: "Toca el botón Compartir y luego “Agregar a pantalla de inicio”.",
+  },
   cookies: {
     title: "Cookies",
     text: "Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y qué páginas les ayudan. ¿Está bien?",

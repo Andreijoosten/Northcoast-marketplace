@@ -1,8 +1,7 @@
 /**
  * Terms of Use and Privacy Policy text, in Spanish and English.
  *
- * DRAFT: written as a starting point for a Dominican lawyer to review.
- * Not legal advice. Update LEGAL_UPDATED when you change the text.
+ * Update LEGAL_UPDATED when you change the text.
  */
 import { brand } from "@/config/brand";
 
@@ -15,11 +14,6 @@ export type LegalDoc = { title: Bi; intro: Bi; sections: LegalSection[] };
 const op = brand.legalEntity;
 const email = brand.contactEmail;
 const site = "northcoastcasas.com";
-
-export const draftNotice: Bi = {
-  en: "Draft: this text is pending review by a Dominican lawyer and may change.",
-  es: "Borrador: este texto está pendiente de revisión por un abogado dominicano y puede cambiar.",
-};
 
 export const privacy: LegalDoc = {
   title: { en: "Privacy Policy", es: "Política de Privacidad" },

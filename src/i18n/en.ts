@@ -320,6 +320,13 @@ const en = {
     errorGeneric: "Something went wrong saving the listing. Please try again.",
     errorPhotos: "One or more photos could not be uploaded. Please try again.",
   },
+  install: {
+    title: "Get the Costa Norte Casas app",
+    body: "Add it to your home screen for one-tap access. Free, no app store needed.",
+    button: "Install",
+    later: "Not now",
+    iosStep: "Tap the Share button, then “Add to Home Screen”.",
+  },
   cookies: {
     title: "Cookies",
     text: "We use Google Analytics cookies to see how many people visit the site and which pages help them. Is that OK?",
