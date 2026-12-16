@@ -210,6 +210,8 @@ const en = {
     demoNotice:
       "Accounts are switched off in preview mode. They start working as soon as the database is connected.",
     working: "One moment…",
+    agreeStart: "By creating an account you agree to the",
+    agreeAnd: "and the",
   },
   dashboard: {
     title: "My listings",
@@ -330,6 +332,8 @@ const en = {
     disclaimer:
       "Listings are posted by agents and owners. Always verify the title with an independent lawyer before paying a deposit.",
     contact: "Contact",
+    terms: "Terms of Use",
+    privacy: "Privacy Policy",
   },
   notFound: "This page or listing could not be found.",
 };

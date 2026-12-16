@@ -46,7 +46,13 @@ export function Footer({ lang }: { lang: Locale }) {
           <p className="mt-6 text-xs">
             © {brand.name}. {t.footer.rights}
           </p>
-          <p className="mt-1 text-xs">
+          <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+            <Link className="hover:text-brand-700" href={`/${lang}/terms`}>
+              {t.footer.terms}
+            </Link>
+            <Link className="hover:text-brand-700" href={`/${lang}/privacy`}>
+              {t.footer.privacy}
+            </Link>
             <CookieSettingsLink label={t.cookies.settings} />
           </p>
         </div>
