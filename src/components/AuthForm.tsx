@@ -4,8 +4,21 @@ import { useState } from "react";
 import { getDictionary, type Locale } from "@/i18n";
 import { createClient } from "@/lib/supabase/browser";
 
-export function AuthForm({ lang, mode, demo }: { lang: Locale; mode: "login" | "signup"; demo: boolean }) {
+export type AccountType = "owner" | "agent";
+
+export function AuthForm({
+  lang,
+  mode,
+  demo,
+  initialType = "owner",
+}: {
+  lang: Locale;
+  mode: "login" | "signup";
+  demo: boolean;
+  initialType?: AccountType;
+}) {
   const t = getDictionary(lang).auth;
+  const [accountType, setAccountType] = useState<AccountType>(initialType);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -40,7 +53,8 @@ export function AuthForm({ lang, mode, demo }: { lang: Locale; mode: "login" | "
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/${lang}/dashboard`,
         data: {
           full_name: String(form.get("full_name") ?? "").trim(),
-          agency_name: String(form.get("agency_name") ?? "").trim(),
+          agency_name: accountType === "agent" ? String(form.get("agency_name") ?? "").trim() : "",
+          account_type: accountType,
           whatsapp: String(form.get("whatsapp") ?? "").replace(/\D/g, ""),
         },
       },
@@ -63,14 +77,42 @@ export function AuthForm({ lang, mode, demo }: { lang: Locale; mode: "login" | "
       {demo && <p className="rounded-lg bg-sand-100 p-3 text-sm text-amber-900">{t.demoNotice}</p>}
       {mode === "signup" && (
         <>
+          <fieldset>
+            <legend className="label">{t.accountType}</legend>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {(["owner", "agent"] as const).map((type) => (
+                <label
+                  key={type}
+                  className={`flex cursor-pointer gap-2 rounded-lg border p-3 text-sm ${
+                    accountType === type ? "border-brand-600 bg-brand-50 ring-1 ring-brand-600" : "border-slate-200"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="account_type"
+                    value={type}
+                    checked={accountType === type}
+                    onChange={() => setAccountType(type)}
+                    className="mt-1"
+                  />
+                  <span>
+                    <span className="block font-semibold text-slate-900">{t[type]}</span>
+                    <span className="block text-xs text-slate-600">{type === "owner" ? t.ownerHint : t.agentHint}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <div>
             <label className="label" htmlFor="full_name">{t.fullName}</label>
             <input id="full_name" name="full_name" required className="input" autoComplete="name" />
           </div>
-          <div>
-            <label className="label" htmlFor="agency_name">{t.agency}</label>
-            <input id="agency_name" name="agency_name" className="input" autoComplete="organization" />
-          </div>
+          {accountType === "agent" && (
+            <div>
+              <label className="label" htmlFor="agency_name">{t.agency}</label>
+              <input id="agency_name" name="agency_name" className="input" autoComplete="organization" />
+            </div>
+          )}
           <div>
             <label className="label" htmlFor="whatsapp">{t.whatsapp}</label>
             <input id="whatsapp" name="whatsapp" required className="input" inputMode="tel" autoComplete="tel" />

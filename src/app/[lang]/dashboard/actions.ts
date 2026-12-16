@@ -191,6 +191,10 @@ export async function updateListingStatus(fd: FormData) {
 
 export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormState> {
   const { supabase, user } = await requireUser();
+  const accountType = str(fd, "account_type");
+  const { data: me } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  // Owners and agents can switch between the two; an admin keeps their role.
+  const role = me?.role !== "admin" && (accountType === "owner" || accountType === "agent") ? accountType : undefined;
   const languages = fd.getAll("languages").map(String).filter((l) => ["es", "en", "fr", "de", "it", "ru"].includes(l));
   const { error } = await supabase
     .from("profiles")
@@ -200,6 +204,7 @@ export async function saveProfile(_prev: FormState, fd: FormData): Promise<FormS
       whatsapp: str(fd, "whatsapp", 30).replace(/\D/g, "") || null,
       bio: str(fd, "bio", 1000) || null,
       languages: languages.length ? languages : ["es"],
+      ...(role ? { role } : {}),
     })
     .eq("id", user.id);
   if (error) return { error: error.message };

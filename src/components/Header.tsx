@@ -32,6 +32,9 @@ export function Header({ lang }: { lang: Locale }) {
           <Link className="rounded-md px-3 py-1.5 hover:bg-slate-100" href={`/${lang}/agents`}>
             {t.nav.forAgents}
           </Link>
+          <Link className="rounded-md px-3 py-1.5 font-semibold text-brand-700 hover:bg-brand-50" href={`/${lang}/list`}>
+            ＋ {t.nav.listProperty}
+          </Link>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
           <Suspense fallback={null}>
@@ -43,6 +46,9 @@ export function Header({ lang }: { lang: Locale }) {
         </div>
       </div>
       <nav className="flex gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 text-sm font-medium text-slate-700 md:hidden">
+        <Link className="whitespace-nowrap rounded-md px-3 py-1 font-semibold text-brand-700 hover:bg-brand-50" href={`/${lang}/list`}>
+          ＋ {t.nav.listProperty}
+        </Link>
         <Link className="rounded-md px-3 py-1 hover:bg-slate-100" href={`/${lang}/listings?deal=sale`}>
           {t.nav.buy}
         </Link>

@@ -28,6 +28,11 @@ export function Footer({ lang }: { lang: Locale }) {
             </Link>
           </li>
           <li>
+            <Link className="hover:text-brand-700" href={`/${lang}/list`}>
+              {t.nav.listProperty}
+            </Link>
+          </li>
+          <li>
             <Link className="hover:text-brand-700" href={`/${lang}/agents`}>
               {t.nav.forAgents}
             </Link>

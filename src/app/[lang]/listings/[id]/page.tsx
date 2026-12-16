@@ -204,7 +204,13 @@ async function ListingContent({ params }: { params: PageProps<"/[lang]/listings/
               <div className="text-sm">
                 <p className="text-slate-500">{L.listedBy}</p>
                 <p className="font-semibold text-slate-900">{listing.owner.full_name}</p>
-                {listing.owner.agency_name && <p className="text-slate-600">{listing.owner.agency_name}</p>}
+                {listing.owner.role === "owner" ? (
+                  <p className="mt-1 inline-block rounded-md bg-orange-50 px-2 py-0.5 text-xs font-semibold text-orange-700">
+                    {L.privateOwner}
+                  </p>
+                ) : (
+                  listing.owner.agency_name && <p className="text-slate-600">{listing.owner.agency_name}</p>
+                )}
               </div>
             )}
             {whatsapp && (
