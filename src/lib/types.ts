@@ -51,6 +51,8 @@ export type Listing = {
   created_at: string;
   updated_at: string;
   last_confirmed_at: string;
+  /** Hidden from the public site by an admin. */
+  admin_hidden?: boolean;
 };
 
 export type ListingPhoto = {
@@ -70,6 +72,8 @@ export type Profile = {
   whatsapp: string | null;
   languages: string[];
   bio: string | null;
+  /** Suspended by an admin: listings hidden, cannot post or edit. */
+  suspended?: boolean;
 };
 
 export type ListingWithPhotos = Listing & {

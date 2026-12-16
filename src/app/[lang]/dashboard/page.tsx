@@ -46,6 +46,9 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
         <div className="flex flex-wrap gap-2">
           <Link href={`/${lang}/dashboard/new`} className="btn-primary">＋ {t.dashboard.newListing}</Link>
           <Link href={`/${lang}/dashboard/profile`} className="btn-secondary">{t.dashboard.profile}</Link>
+          {profile?.role === "admin" && !profile.suspended && (
+            <Link href={`/${lang}/dashboard/admin`} className="btn-secondary">{t.admin.open}</Link>
+          )}
           <form action={signOut}>
             <input type="hidden" name="lang" value={lang} />
             <button className="btn-secondary">{t.nav.logout}</button>
@@ -53,6 +56,9 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
         </div>
       </div>
 
+      {profile?.suspended && (
+        <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{t.dashboard.suspendedNotice}</p>
+      )}
       {notice && <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">✓ {notice}</p>}
       <p className="mt-4 text-xs text-slate-500">{t.dashboard.reconfirmHint}</p>
 
@@ -70,6 +76,9 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
                   <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${l.status === "live" ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-700"}`}>
                     {listingStatuses[l.status][lang]}
                   </span>
+                  {l.admin_hidden && (
+                    <span className="rounded-md bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">{t.dashboard.hiddenByAdmin}</span>
+                  )}
                   <span className="text-xs text-slate-500">
                     {t.listing.lastConfirmed}: {formatDate(l.last_confirmed_at, lang)}
                   </span>
