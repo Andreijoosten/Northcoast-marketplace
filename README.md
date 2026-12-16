@@ -10,7 +10,7 @@ The brand name is **Costa Norte Casas** (northcoastcasas.com); change it in `src
   bedrooms, built and lot size, amenities, "certificate of title only", keyword, and sorting.
 - **Listing page**: photo gallery, key facts, rooms, costs, amenities, map, a "Before you call" trust panel
   (title status, title in seller's name, CONFOTUR, last confirmed date), WhatsApp contact and sharing to WhatsApp/Facebook.
-- **Agent accounts**: sign up, log in, profile (name, agency, WhatsApp, languages).
+- **Owner and agent accounts**: a "List your property" page lets private owners and agents pick the right sign-up; owner listings show "Private owner". Profile has name, agency, WhatsApp, languages, and can switch between owner and agent.
 - **Post a listing** from a phone or computer: photos first (resized on the device before upload), location,
   the facts (m², bedrooms, kitchen, living/dining, price and currency, title status, costs, amenities), and a description in
   Spanish and/or English. Agents can save drafts, edit, mark as under offer/sold/rented, confirm "still available", and delete.
@@ -30,6 +30,7 @@ duplicate detection, bulk CSV upload, short-term rentals.
 2. Open **SQL Editor > New query**, paste the whole file [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql), and click **Run**. It creates the tables, the security rules and the photo storage.
    Then do the same with [`supabase/migrations/0002_grants_and_profile_backfill.sql`](supabase/migrations/0002_grants_and_profile_backfill.sql), which gives the website permission to use those tables.
    Then do the same with [`supabase/migrations/0003_admin_moderation.sql`](supabase/migrations/0003_admin_moderation.sql), which adds the admin screen. Before you click **Run**, change the email on its last line to the email you log in with: that account becomes the admin.
+   Then do the same with [`supabase/migrations/0004_owner_accounts.sql`](supabase/migrations/0004_owner_accounts.sql), which lets private owners sign up as owners (their listings show "Private owner").
 3. Open **Authentication > URL Configuration** and set **Site URL** to your website address (your Vercel address until you have a domain).
    Under **Redirect URLs** add `https://YOUR-SITE/auth/callback`.
 4. Open **Project Settings > API Keys** and copy the **Project URL** and the **publishable key**. Never share the *secret* key.

@@ -78,7 +78,7 @@ export type Profile = {
 
 export type ListingWithPhotos = Listing & {
   photos: ListingPhoto[];
-  owner: Pick<Profile, "full_name" | "agency_name" | "whatsapp" | "languages"> | null;
+  owner: (Pick<Profile, "full_name" | "agency_name" | "whatsapp" | "languages"> & { role?: Profile["role"] }) | null;
 };
 
 export type SearchFilters = {

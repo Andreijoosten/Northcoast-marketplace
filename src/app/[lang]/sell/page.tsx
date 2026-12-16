@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brand } from "@/config/brand";
 import { CopyButton } from "@/components/CopyButton";
@@ -19,6 +20,13 @@ export default async function SellerToolkitPage({ params }: PageProps<"/[lang]/s
     <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-3xl font-bold text-brand-900">{t.title}</h1>
       <p className="mt-3 text-lg text-slate-700">{t.intro}</p>
+
+      <div className="mt-6 flex flex-col items-start gap-3 rounded-xl bg-brand-50 p-5 ring-1 ring-brand-100 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-semibold text-brand-900">{t.listCta}</p>
+        <Link href={`/${lang}/list`} className="btn-primary shrink-0">
+          ＋ {getDictionary(lang).nav.listProperty}
+        </Link>
+      </div>
 
       <nav className="mt-6 flex flex-wrap gap-2 text-sm">
         <a href="#steps" className="btn-secondary">{lang === "es" ? "Pasos de la venta" : "Steps of a sale"}</a>

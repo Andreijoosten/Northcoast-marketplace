@@ -18,6 +18,19 @@ export function ProfileForm({ lang, profile }: { lang: Locale; profile: Profile 
   const [state, action, saving] = useActionState<FormState, FormData>(saveProfile, {});
   return (
     <form action={action} className="card space-y-4 p-6">
+      {profile && profile.role !== "admin" && (
+        <fieldset>
+          <legend className="label">{t.auth.accountType}</legend>
+          <div className="flex flex-wrap gap-4 text-sm text-slate-700">
+            {(["owner", "agent"] as const).map((type) => (
+              <label key={type} className="flex items-center gap-2">
+                <input type="radio" name="account_type" value={type} defaultChecked={profile.role === type} />
+                {t.auth[type]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div>
         <label className="label" htmlFor="full_name">{t.auth.fullName}</label>
         <input id="full_name" name="full_name" defaultValue={profile?.full_name ?? ""} className="input" />

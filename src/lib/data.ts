@@ -10,7 +10,7 @@ const SEARCHABLE = ["live", "under_offer"];
 const VIEWABLE = ["live", "under_offer", "sold", "rented"];
 
 const LISTING_SELECT =
-  "*, photos:listing_photos(id, listing_id, storage_path, sort), owner:profiles(full_name, agency_name, whatsapp, languages)";
+  "*, photos:listing_photos(id, listing_id, storage_path, sort), owner:profiles(full_name, agency_name, whatsapp, languages, role)";
 
 export const LISTINGS_TAG = "listings";
 

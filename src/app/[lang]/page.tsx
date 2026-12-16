@@ -89,7 +89,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-6 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-6 md:grid-cols-3">
+        <div className="rounded-xl bg-orange-50 p-6 ring-1 ring-orange-200">
+          <h2 className="text-xl font-bold text-slate-900">{t.home.ownerTitle}</h2>
+          <p className="mt-2 text-slate-700">{t.home.ownerBody}</p>
+          <Link href={`/${lang}/list`} className="btn-primary mt-4">
+            {t.home.ownerButton}
+          </Link>
+        </div>
         <div className="rounded-xl bg-brand-900 p-6 text-white">
           <h2 className="text-xl font-bold">{t.home.agentsTitle}</h2>
           <p className="mt-2 text-brand-100">{t.home.agentsBody}</p>

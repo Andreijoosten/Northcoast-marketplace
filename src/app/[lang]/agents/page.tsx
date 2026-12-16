@@ -25,7 +25,7 @@ export default async function AgentsPage({ params }: PageProps<"/[lang]/agents">
           </li>
         ))}
       </ul>
-      <Link href={`/${lang}/signup`} className="btn-primary mt-8 px-6 py-3 text-base">
+      <Link href={`/${lang}/signup?type=agent`} className="btn-primary mt-8 px-6 py-3 text-base">
         {t.cta}
       </Link>
       <p className="mt-6 text-sm text-slate-600">
