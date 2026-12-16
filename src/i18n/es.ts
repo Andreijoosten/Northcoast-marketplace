@@ -291,6 +291,13 @@ const es: Dictionary = {
     errorGeneric: "Algo salió mal al guardar el anuncio. Inténtalo de nuevo.",
     errorPhotos: "Una o más fotos no se pudieron subir. Inténtalo de nuevo.",
   },
+  cookies: {
+    title: "Cookies",
+    text: "Usamos cookies de Google Analytics para saber cuántas personas visitan el sitio y qué páginas les ayudan. ¿Está bien?",
+    accept: "Aceptar",
+    decline: "No, gracias",
+    settings: "Configurar cookies",
+  },
   footer: {
     rights: "Todos los derechos reservados.",
     disclaimer:
