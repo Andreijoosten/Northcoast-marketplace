@@ -183,3 +183,41 @@ export async function getSitemapListings(): Promise<{ id: string; updated_at: st
   if (error) console.error("getSitemapListings failed", error);
   return data ?? [];
 }
+
+/* ---------- Admin ---------- */
+
+export type AdminAccount = {
+  id: string;
+  email: string;
+  full_name: string | null;
+  agency_name: string | null;
+  role: Profile["role"];
+  suspended: boolean;
+  created_at: string;
+  listing_count: number;
+};
+
+/** The signed-in admin's profile, or null if the visitor is not an admin. */
+export async function getAdminProfile(): Promise<Profile | null> {
+  const profile = await getMyProfile();
+  return profile && profile.role === "admin" && !profile.suspended ? profile : null;
+}
+
+/** Every account with its email. Only works for admins (checked in the database). */
+export async function getAdminAccounts(): Promise<AdminAccount[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("admin_list_accounts");
+  if (error) console.error("admin_list_accounts failed", error);
+  return ((data as AdminAccount[]) ?? []).map((a) => ({ ...a, listing_count: Number(a.listing_count) }));
+}
+
+/** All listings, including drafts and hidden ones, newest first. Admins only (checked in the database). */
+export async function getAdminListings(q?: string): Promise<ListingWithPhotos[]> {
+  const supabase = await createClient();
+  let query = supabase.from("listings").select(LISTING_SELECT).order("created_at", { ascending: false }).limit(300);
+  const k = q ? cleanKeyword(q) : "";
+  if (k) query = query.or(`title_es.ilike.%${k}%,title_en.ilike.%${k}%,neighbourhood.ilike.%${k}%`);
+  const { data, error } = await query;
+  if (error) console.error("getAdminListings failed", error);
+  return ((data as Row[]) ?? []).map(withUrls);
+}

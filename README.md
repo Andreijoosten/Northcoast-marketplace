@@ -16,10 +16,11 @@ The brand name is **Costa Norte Casas** (northcoastcasas.com); change it in `src
   Spanish and/or English. Agents can save drafts, edit, mark as under offer/sold/rented, confirm "still available", and delete.
 - **Seller toolkit** ("Sell it yourself"): the steps of a DR sale, a list of standard agreements (to be drafted by a lawyer),
   a placeholder for the lawyer/notary directory, and six ready-to-copy AI prompts.
+- **Admin screen**: hide or delete any listing and suspend accounts that post bad listings.
 - **Preview mode**: without database settings, the site runs with 8 fictional sample listings so it can be shown before launch.
 
 Not in this first version (planned next): map search, AI-written descriptions, phone/SMS login, saved searches and alerts,
-admin moderation and duplicate detection, bulk CSV upload, short-term rentals.
+duplicate detection, bulk CSV upload, short-term rentals.
 
 ## Setting it up (one time, about 20 minutes)
 
@@ -28,6 +29,7 @@ admin moderation and duplicate detection, bulk CSV upload, short-term rentals.
 1. Create a free account at [supabase.com](https://supabase.com) and click **New project**. Pick a region close to the DR (for example *East US*).
 2. Open **SQL Editor > New query**, paste the whole file [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql), and click **Run**. It creates the tables, the security rules and the photo storage.
    Then do the same with [`supabase/migrations/0002_grants_and_profile_backfill.sql`](supabase/migrations/0002_grants_and_profile_backfill.sql), which gives the website permission to use those tables.
+   Then do the same with [`supabase/migrations/0003_admin_moderation.sql`](supabase/migrations/0003_admin_moderation.sql), which adds the admin screen. Before you click **Run**, change the email on its last line to the email you log in with: that account becomes the admin.
 3. Open **Authentication > URL Configuration** and set **Site URL** to your website address (your Vercel address until you have a domain).
    Under **Redirect URLs** add `https://YOUR-SITE/auth/callback`.
 4. Open **Project Settings > API Keys** and copy the **Project URL** and the **publishable key**. Never share the *secret* key.
@@ -41,6 +43,15 @@ admin moderation and duplicate detection, bulk CSV upload, short-term rentals.
 3. Click **Deploy**. Every change merged on GitHub then goes live automatically.
 
 Without step 2 the site still deploys, in preview mode with sample listings.
+
+## Removing bad listings (admin)
+
+Log in with the admin account and open **My listings > Admin** (or go to `/en/dashboard/admin`). On the **Listings** tab you can hide a listing (it disappears from the site but the agent keeps it), show it again, or delete it for good. On the **Accounts** tab you can suspend an account: all its listings disappear from the site and it can no longer post or edit until you lift the suspension. To make another person an admin, run this in the Supabase SQL Editor with their email:
+
+```sql
+update public.profiles set role = 'admin'
+where id in (select id from auth.users where email = 'their@email.com');
+```
 
 ## Changing things yourself
 

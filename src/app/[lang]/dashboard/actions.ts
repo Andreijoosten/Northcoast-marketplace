@@ -59,6 +59,9 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
   const t = getDictionary(lang).form;
   const { supabase, user } = await requireUser();
 
+  const { data: me } = await supabase.from("profiles").select("suspended").eq("id", user.id).maybeSingle();
+  if (me?.suspended) return { error: getDictionary(lang).dashboard.suspendedNotice };
+
   const id = str(fd, "id");
   const town = towns.find((x) => x.code === str(fd, "town"));
   const price = numOrNull(fd, "price");
