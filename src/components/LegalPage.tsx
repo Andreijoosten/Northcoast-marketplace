@@ -1,12 +1,11 @@
 import type { Locale } from "@/i18n";
-import { draftNotice, LEGAL_UPDATED, type LegalDoc } from "@/content/legal";
+import { LEGAL_UPDATED, type LegalDoc } from "@/content/legal";
 import { formatDate } from "@/lib/format";
 
 export function LegalPage({ doc, lang }: { doc: LegalDoc; lang: Locale }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">
-      <p className="rounded-lg bg-sand-100 p-3 text-sm text-amber-900">{draftNotice[lang]}</p>
-      <h1 className="mt-6 text-3xl font-bold text-brand-900">{doc.title[lang]}</h1>
+      <h1 className="text-3xl font-bold text-brand-900">{doc.title[lang]}</h1>
       <p className="mt-1 text-sm text-slate-500">
         {lang === "es" ? "Última actualización" : "Last updated"}: {formatDate(LEGAL_UPDATED, lang)}
       </p>

@@ -57,7 +57,7 @@ Supabase's built-in email only sends a few emails per hour, so new sign-ups can 
 
 ## Legal pages
 
-Draft Terms of Use and Privacy Policy (Spanish and English) are in `src/content/legal.ts` and shown at `/terms` and `/privacy`. They are marked as drafts until a Dominican lawyer reviews them. Fill in the owning company in `legalEntity` in `src/config/brand.ts`.
+Draft Terms of Use and Privacy Policy (Spanish and English) are in `src/content/legal.ts` and shown at `/terms` and `/privacy`. Fill in the owning company in `legalEntity` in `src/config/brand.ts`.
 
 ## Google Analytics (optional)
 
