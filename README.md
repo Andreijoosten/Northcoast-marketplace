@@ -19,6 +19,8 @@ The brand name is **Costa Norte Casas** (northcoastcasas.com); change it in `src
 - **Admin screen**: hide or delete any listing and suspend accounts that post bad listings.
 - **Preview mode**: without database settings, the site runs with 8 fictional sample listings so it can be shown before launch.
 
+- **Automatic listing import**: agents connect AlterEstate, EasyBroker, Wasi, any XML/JSON property feed, or their own website, and their listings (with photos) are imported and kept in sync every day.
+
 Not in this first version (planned next): map search, AI-written descriptions, phone/SMS login, saved searches and alerts,
 duplicate detection, bulk CSV upload, short-term rentals.
 
@@ -31,6 +33,7 @@ duplicate detection, bulk CSV upload, short-term rentals.
    Then do the same with [`supabase/migrations/0002_grants_and_profile_backfill.sql`](supabase/migrations/0002_grants_and_profile_backfill.sql), which gives the website permission to use those tables.
    Then do the same with [`supabase/migrations/0003_admin_moderation.sql`](supabase/migrations/0003_admin_moderation.sql), which adds the admin screen. Before you click **Run**, change the email on its last line to the email you log in with: that account becomes the admin.
    Then do the same with [`supabase/migrations/0004_owner_accounts.sql`](supabase/migrations/0004_owner_accounts.sql), which lets private owners sign up as owners (their listings show "Private owner").
+   Then do the same with [`supabase/migrations/0005_listing_imports.sql`](supabase/migrations/0005_listing_imports.sql), which adds the automatic listing import.
 3. Open **Authentication > URL Configuration** and set **Site URL** to your website address (your Vercel address until you have a domain).
    Under **Redirect URLs** add `https://YOUR-SITE/auth/callback`.
 4. Open **Project Settings > API Keys** and copy the **Project URL** and the **publishable key**. Never share the *secret* key.
@@ -106,3 +109,26 @@ npm run build && npm run lint
 - To test against a local database: `npx supabase init`, copy the migration into `supabase/migrations/`, `npx supabase start`,
   and put the printed API URL and publishable key in `.env.local`.
 - Before public launch: have a developer do a security review, and a DR lawyer review the toolkit text and agreement templates.
+
+## Automatic listing import (agents' CRMs and websites)
+
+Agents open **My listings > Import listings** and connect where their listings live today:
+
+| Source | What the agent pastes | Notes |
+| --- | --- | --- |
+| AlterEstate | Public API Token (AlterEstate > Settings > Public API Token) | Sale and long-term rent prices become separate listings. |
+| EasyBroker | API key (EasyBroker > Settings > Integrations > API) | Only published properties; holiday rentals are skipped. |
+| Wasi | Company id + token (from Wasi support, Pro/Enterprise plans) | |
+| Another CRM | XML or JSON feed address (Kyero v3 and most portal feeds) | For NovoProspect, Linker Estate, RealterHub, Inmovilla and others that export a feed. |
+| Own website | Website address | Reads property pages via the sitemap and their structured data. Pages without a clear price, town or sale/rent type become drafts marked "Needs details". |
+
+The first import runs as soon as they connect. After that, a daily job (see `vercel.json`, 09:00 UTC = 5 AM in the DR) adds new properties, updates prices and photos, and hides (as drafts) properties that were removed from the source. If an agent edits an imported listing on our site, the import stops changing that listing until they click **Sync again**. Photos are linked from the agent's CRM, not copied, so they use no storage. Title details (deslinde) are never imported; rentals never show them.
+
+### Turning it on (one time)
+
+1. Run `supabase/migrations/0005_listing_imports.sql` in the Supabase SQL Editor (see step 2 above).
+2. In Supabase, open **Project Settings > API Keys**, find **Secret keys** and copy the key that starts with `sb_secret_` (click **Reveal** first; create one if there is none).
+3. In Vercel, open the project > **Settings > Environment Variables** and add:
+   - `SUPABASE_SECRET_KEY` = the secret key from step 2.
+   - `CRON_SECRET` = any long random password (for example 32 letters and numbers). Vercel sends it with the daily call so nobody else can start the import.
+4. Redeploy (**Deployments** > ⋯ on the latest > **Redeploy**). The daily job then shows under **Settings > Cron Jobs**, where **Run** starts it by hand.

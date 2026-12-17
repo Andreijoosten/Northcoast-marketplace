@@ -53,6 +53,13 @@ export type Listing = {
   last_confirmed_at: string;
   /** Hidden from the public site by an admin. */
   admin_hidden?: boolean;
+  /** Set when the listing was imported from a CRM, feed or website. */
+  source_id?: string | null;
+  external_url?: string | null;
+  /** Imported without a price, town or deal type: a draft the agent must complete. */
+  needs_review?: boolean;
+  /** Edited here after import, so the daily import leaves it alone. */
+  import_locked?: boolean;
 };
 
 export type ListingPhoto = {

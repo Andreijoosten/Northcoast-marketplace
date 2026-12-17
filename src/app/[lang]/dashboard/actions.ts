@@ -63,7 +63,12 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
   if (me?.suspended) return { error: getDictionary(lang).dashboard.suspendedNotice };
 
   const id = str(fd, "id");
-  const town = towns.find((x) => x.code === str(fd, "town"));
+  let town = towns.find((x) => x.code === str(fd, "town"));
+  // An imported listing may keep a town that is not on our list yet.
+  if (!town && id && str(fd, "town")) {
+    const { data: cur } = await supabase.from("listings").select("town").eq("id", id).eq("owner_id", user.id).maybeSingle();
+    if (cur?.town && cur.town === str(fd, "town")) town = { code: cur.town, label: { en: cur.town, es: cur.town }, neighbourhoods: [] };
+  }
   const price = numOrNull(fd, "price");
   const currency = str(fd, "currency") === "DOP" ? "DOP" : "USD";
   const title_es = str(fd, "title_es", 120);
@@ -126,12 +131,28 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
     contact_whatsapp: str(fd, "contact_whatsapp", 30).replace(/\D/g, "") || null,
   };
 
-  // Photo paths uploaded by the browser, in display order. Only accept files in this user's folder.
+  // Imported listings: saving here stops the daily import from overwriting the agent's changes.
+  let existingPhotos: string[] = [];
+  let imported = false;
+  if (id) {
+    const { data: current } = await supabase
+      .from("listings")
+      .select("source_id, photos:listing_photos(storage_path)")
+      .eq("id", id)
+      .eq("owner_id", user.id)
+      .maybeSingle();
+    imported = !!current?.source_id;
+    existingPhotos = ((current?.photos as { storage_path: string }[] | null) ?? []).map((p) => p.storage_path);
+  }
+  const fullRow = imported ? { ...row, import_locked: true, needs_review: false } : row;
+
+  // Photo paths uploaded by the browser, in display order. Only accept files in this user's folder,
+  // or photo links the listing already had (imported photos).
   let photos: string[] = [];
   try {
-    photos = (JSON.parse(str(fd, "photos", 20000) || "[]") as unknown[])
+    photos = (JSON.parse(str(fd, "photos", 60000) || "[]") as unknown[])
       .map(String)
-      .filter((p) => p.startsWith(`${user.id}/`) && !p.includes(".."))
+      .filter((p) => (p.startsWith(`${user.id}/`) && !p.includes("..")) || (/^https:\/\//.test(p) && existingPhotos.includes(p)))
       .slice(0, MAX_PHOTOS);
   } catch {
     photos = [];
@@ -139,7 +160,7 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
 
   let listingId = id;
   if (id) {
-    const { error } = await supabase.from("listings").update(row).eq("id", id).eq("owner_id", user.id);
+    const { error } = await supabase.from("listings").update(fullRow).eq("id", id).eq("owner_id", user.id);
     if (error) {
       console.error("update listing failed", error);
       return { error: `${t.errorGeneric} (${error.message})` };
@@ -165,7 +186,7 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
       return { error: `${t.errorPhotos} (${error.message})` };
     }
   }
-  const unused = (oldPhotos ?? []).map((p) => p.storage_path).filter((p) => !photos.includes(p));
+  const unused = (oldPhotos ?? []).map((p) => p.storage_path).filter((p) => !photos.includes(p) && !/^https?:\/\//.test(p));
   if (unused.length) await supabase.storage.from(PHOTO_BUCKET).remove(unused);
 
   updateTag(LISTINGS_TAG);
@@ -178,7 +199,8 @@ export async function deleteListing(fd: FormData) {
   const lang = hasLocale(str(fd, "lang")) ? str(fd, "lang") : "en";
   const { data: photos } = await supabase.from("listing_photos").select("storage_path").eq("listing_id", id);
   const { error } = await supabase.from("listings").delete().eq("id", id).eq("owner_id", user.id);
-  if (!error && photos?.length) await supabase.storage.from(PHOTO_BUCKET).remove(photos.map((p) => p.storage_path));
+  const files = (photos ?? []).map((p) => p.storage_path).filter((p) => !/^https?:\/\//.test(p));
+  if (!error && files.length) await supabase.storage.from(PHOTO_BUCKET).remove(files);
   updateTag(LISTINGS_TAG);
   redirect(`/${lang}/dashboard`);
 }

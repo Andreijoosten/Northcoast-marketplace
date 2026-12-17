@@ -65,6 +65,9 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
     <form action={formAction} className="space-y-6">
       <input type="hidden" name="lang" value={lang} />
       {l && <input type="hidden" name="id" value={l.id} />}
+      {l?.source_id && !l.import_locked && (
+        <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-800">⇅ {getDictionary(lang).imports.lockedNotice}</p>
+      )}
 
       <Section title={t.stepPhotos} help={t.stepPhotosHelp}>
         <PhotoUploader lang={lang} userId={userId} initial={l?.photos.map((p) => p.storage_path) ?? []} onBusyChange={setUploading} />
@@ -80,6 +83,8 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
                   {x.label[lang]}
                 </option>
               ))}
+              {/* An imported listing can be in a town that is not on our list yet. */}
+              {l?.town && !towns.some((x) => x.code === l.town) && <option value={l.town}>{l.town}</option>}
             </select>
           </Field>
           <Field label={t.neighbourhood} htmlFor="neighbourhood">
