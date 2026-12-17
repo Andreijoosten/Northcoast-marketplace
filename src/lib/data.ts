@@ -40,7 +40,7 @@ function matchesDemo(l: ListingWithPhotos, f: SearchFilters) {
   if (f.minBeds && (l.bedrooms ?? 0) < f.minBeds) return false;
   if (f.minBuilt && (l.built_m2 ?? 0) < f.minBuilt) return false;
   if (f.minLot && (l.lot_m2 ?? 0) < f.minLot) return false;
-  if (f.titled && l.title_status !== "certificate_deslinde") return false;
+  if (f.titled && f.deal !== "rent" && l.title_status !== "certificate_deslinde") return false;
   if (f.amenity && !f.amenity.every((a) => l.amenities.includes(a))) return false;
   if (f.q) {
     const hay = `${l.title_es} ${l.title_en} ${l.neighbourhood ?? ""} ${l.description_es} ${l.description_en}`.toLowerCase();
@@ -75,7 +75,7 @@ export async function searchListings(f: SearchFilters): Promise<{ items: Listing
   if (f.minBeds) query = query.gte("bedrooms", f.minBeds);
   if (f.minBuilt) query = query.gte("built_m2", f.minBuilt);
   if (f.minLot) query = query.gte("lot_m2", f.minLot);
-  if (f.titled) query = query.eq("title_status", "certificate_deslinde");
+  if (f.titled && f.deal !== "rent") query = query.eq("title_status", "certificate_deslinde");
   if (f.amenity) query = query.contains("amenities", f.amenity);
   if (f.q) {
     const k = cleanKeyword(f.q);

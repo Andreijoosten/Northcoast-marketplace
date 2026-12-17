@@ -78,6 +78,8 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
   const lng = coord(fd, "lng", 180);
   const neighbourhood = str(fd, "neighbourhood", 80);
 
+  const isRent = str(fd, "deal_type") === "rent";
+
   const row = {
     owner_id: user.id,
     status,
@@ -102,10 +104,16 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
     has_living_room: fd.get("has_living_room") === "on",
     has_dining_room: fd.get("has_dining_room") === "on",
     furnished: oneOf(str(fd, "furnished"), furnishedOptions),
-    title_status: oneOf(str(fd, "title_status"), titleStatuses) ?? "unknown",
-    title_in_seller_name:
-      str(fd, "title_in_seller_name") === "yes" ? true : str(fd, "title_in_seller_name") === "no" ? false : null,
-    confotur: fd.get("confotur") === "on",
+    // Title details only apply to sales; rentals store "not stated".
+    title_status: isRent ? "unknown" : (oneOf(str(fd, "title_status"), titleStatuses) ?? "unknown"),
+    title_in_seller_name: isRent
+      ? null
+      : str(fd, "title_in_seller_name") === "yes"
+        ? true
+        : str(fd, "title_in_seller_name") === "no"
+          ? false
+          : null,
+    confotur: !isRent && fd.get("confotur") === "on",
     hoa_monthly_usd: numOrNull(fd, "hoa_monthly_usd"),
     rent_deposit: numOrNull(fd, "rent_deposit"),
     rent_min_months: intOrNull(fd, "rent_min_months"),

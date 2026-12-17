@@ -8,6 +8,7 @@ import type { SearchFilters as Filters } from "@/lib/types";
 export function SearchFilters({ lang, filters }: { lang: Locale; filters: Filters }) {
   const t = getDictionary(lang);
   const [town, setTown] = useState(filters.town ?? "");
+  const [deal, setDeal] = useState(filters.deal ?? "");
   const neighbourhoods = towns.find((x) => x.code === town)?.neighbourhoods ?? [];
   const featured = ["pool", "ocean_view", "gated", "generator"].filter(
     (a) => a in amenities,
@@ -18,7 +19,7 @@ export function SearchFilters({ lang, filters }: { lang: Locale; filters: Filter
       <p className="font-semibold text-slate-900">{t.search.filters}</p>
       <div>
         <label className="label" htmlFor="f-deal">{t.search.deal}</label>
-        <select id="f-deal" name="deal" defaultValue={filters.deal ?? ""} className="input">
+        <select id="f-deal" name="deal" value={deal} onChange={(e) => setDeal(e.target.value as typeof deal)} className="input">
           <option value="">{t.search.any}</option>
           {Object.entries(dealTypes).map(([code, label]) => (
             <option key={code} value={code}>{label[lang]}</option>
@@ -94,10 +95,12 @@ export function SearchFilters({ lang, filters }: { lang: Locale; filters: Filter
           ))}
         </div>
       </fieldset>
+      {deal !== "rent" && (
       <label className="flex items-start gap-2 text-sm text-slate-700">
         <input type="checkbox" name="titled" value="1" defaultChecked={filters.titled} className="mt-0.5" />
         {t.search.titledOnly}
       </label>
+      )}
       <div>
         <label className="label" htmlFor="f-q">{t.search.keyword}</label>
         <input id="f-q" name="q" defaultValue={filters.q ?? ""} placeholder={t.search.keywordPlaceholder} className="input" />

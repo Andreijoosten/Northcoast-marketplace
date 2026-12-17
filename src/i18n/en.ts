@@ -135,6 +135,7 @@ const en = {
     notStated: "Not stated",
     noPhotos: "No photos yet",
     back: "Back to search",
+    rentNote: "Visit the property and get a written lease before paying any deposit.",
     lawyerNote:
       "Always have an independent lawyer check the title at the Registro de Títulos before paying any deposit.",
     statusBadge: "Status",

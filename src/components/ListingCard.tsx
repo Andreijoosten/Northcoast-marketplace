@@ -36,9 +36,11 @@ export function ListingCard({ listing, lang }: { listing: ListingWithPhotos; lan
           {listing.built_m2 != null && <span>{formatArea(listing.built_m2, lang)}</span>}
           {listing.built_m2 == null && listing.lot_m2 != null && <span>{formatArea(listing.lot_m2, lang)}</span>}
         </p>
-        <div className="pt-1">
-          <TitleBadge status={listing.title_status} lang={lang} />
-        </div>
+        {listing.deal_type === "sale" && (
+          <div className="pt-1">
+            <TitleBadge status={listing.title_status} lang={lang} />
+          </div>
+        )}
       </div>
     </Link>
   );

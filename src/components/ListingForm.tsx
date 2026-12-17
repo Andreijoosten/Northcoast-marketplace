@@ -203,7 +203,10 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
         </fieldset>
       </Section>
 
-      <Section title={t.legalTitle}>
+      <Section title={deal === "rent" ? t.costsTitle : t.legalTitle}>
+        {/* Title and CONFOTUR only matter when buying; rentals skip them. */}
+        {deal === "sale" && (
+        <>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t.titleStatus} htmlFor="title_status">
             <select id="title_status" name="title_status" defaultValue={l?.title_status ?? "unknown"} className="input">
@@ -232,6 +235,8 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
           {t.confotur}
         </label>
         <h3 className="pt-2 font-medium text-slate-900">{t.costsTitle}</h3>
+        </>
+        )}
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label={t.hoa} htmlFor="hoa_monthly_usd">{numberInput("hoa_monthly_usd", l?.hoa_monthly_usd, "any")}</Field>
           {deal === "rent" && (
