@@ -89,7 +89,7 @@ async function ListingContent({ params }: { params: PageProps<"/[lang]/listings/
                   {listingStatuses[listing.status][lang]}
                 </span>
               )}
-              <TitleBadge status={listing.title_status} lang={lang} />
+              {listing.deal_type === "sale" && <TitleBadge status={listing.title_status} lang={lang} />}
             </div>
             <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">{title}</h1>
             <p className="mt-1 text-slate-600">
@@ -189,14 +189,20 @@ async function ListingContent({ params }: { params: PageProps<"/[lang]/listings/
           <div className="card space-y-3 p-5">
             <h2 className="font-semibold text-slate-900">{L.trustPanel}</h2>
             <dl>
-              <Fact label={L.titleStatus}>
-                <TitleBadge status={listing.title_status} lang={lang} />
-              </Fact>
-              <Fact label={L.titleInSellerName}>{yesNo(listing.title_in_seller_name)}</Fact>
-              <Fact label={L.confotur}>{listing.confotur ? L.yes : L.no}</Fact>
+              {listing.deal_type === "sale" && (
+                <>
+                  <Fact label={L.titleStatus}>
+                    <TitleBadge status={listing.title_status} lang={lang} />
+                  </Fact>
+                  <Fact label={L.titleInSellerName}>{yesNo(listing.title_in_seller_name)}</Fact>
+                  <Fact label={L.confotur}>{listing.confotur ? L.yes : L.no}</Fact>
+                </>
+              )}
               <Fact label={L.lastConfirmed}>{formatDate(listing.last_confirmed_at, lang)}</Fact>
             </dl>
-            <p className="rounded-lg bg-sand-50 p-3 text-xs text-amber-900">{L.lawyerNote}</p>
+            <p className="rounded-lg bg-sand-50 p-3 text-xs text-amber-900">
+              {listing.deal_type === "rent" ? L.rentNote : L.lawyerNote}
+            </p>
           </div>
 
           <div className="card space-y-3 p-5">

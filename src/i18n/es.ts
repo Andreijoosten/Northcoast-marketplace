@@ -135,6 +135,7 @@ const es: Dictionary = {
     notStated: "No indicado",
     noPhotos: "Aún no hay fotos",
     back: "Volver a la búsqueda",
+    rentNote: "Visita la propiedad y firma un contrato de alquiler por escrito antes de pagar cualquier depósito.",
     lawyerNote:
       "Pide siempre a un abogado independiente que verifique el título en el Registro de Títulos antes de pagar cualquier depósito.",
     statusBadge: "Estado",
