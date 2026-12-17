@@ -12,6 +12,7 @@ import { getCurrentUser, getMyListings, getMyProfile } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { isDemoMode } from "@/lib/supabase/env";
 import { deleteListing, signOut, updateListingStatus } from "./actions";
+import { unlockListing } from "./imports/actions";
 
 export const metadata: Metadata = { robots: { index: false } };
 
@@ -45,6 +46,7 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href={`/${lang}/dashboard/new`} className="btn-primary">＋ {t.dashboard.newListing}</Link>
+          <Link href={`/${lang}/dashboard/imports`} className="btn-secondary">⇅ {t.imports.open}</Link>
           <Link href={`/${lang}/dashboard/profile`} className="btn-secondary">{t.dashboard.profile}</Link>
           {profile?.role === "admin" && !profile.suspended && (
             <Link href={`/${lang}/dashboard/admin`} className="btn-secondary">{t.admin.open}</Link>
@@ -79,6 +81,17 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
                   {l.admin_hidden && (
                     <span className="rounded-md bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">{t.dashboard.hiddenByAdmin}</span>
                   )}
+                  {l.source_id && (
+                    <span className="rounded-md bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700">⇅ {t.imports.imported}</span>
+                  )}
+                  {l.needs_review && (
+                    <span className="rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800" title={t.imports.needsReviewHint}>
+                      {t.imports.needsReview}
+                    </span>
+                  )}
+                  {l.source_id && l.import_locked && (
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">{t.imports.locked}</span>
+                  )}
                   <span className="text-xs text-slate-500">
                     {t.listing.lastConfirmed}: {formatDate(l.last_confirmed_at, lang)}
                   </span>
@@ -99,6 +112,13 @@ async function Dashboard({ lang, searchParams }: { lang: Locale; searchParams: P
                   <input type="hidden" name="reconfirm" value="1" />
                   <button className="btn-secondary px-3 py-1">✓ {t.dashboard.reconfirm}</button>
                 </form>
+                {l.source_id && l.import_locked && (
+                  <form action={unlockListing}>
+                    <input type="hidden" name="id" value={l.id} />
+                    <input type="hidden" name="lang" value={lang} />
+                    <button className="btn-secondary px-3 py-1">⇅ {t.imports.unlock}</button>
+                  </form>
+                )}
                 <form action={deleteListing}>
                   <input type="hidden" name="id" value={l.id} />
                   <input type="hidden" name="lang" value={lang} />
