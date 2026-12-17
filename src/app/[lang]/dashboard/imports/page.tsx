@@ -27,6 +27,9 @@ export default async function ImportsPage({ params, searchParams }: PageProps<"/
       <Link href={`/${lang}/dashboard`} className="text-sm text-brand-700 hover:underline">← {t.dashboard.title}</Link>
       <h1 className="mt-2 text-2xl font-bold text-brand-900">{t.imports.title}</h1>
       <p className="mt-2 text-slate-700">{t.imports.intro}</p>
+      <Link href={`/${lang}/agents#import`} className="mt-2 inline-block text-sm font-medium text-brand-700 underline">
+        {t.imports.guideLink}
+      </Link>
       <Suspense fallback={<p className="mt-6 text-slate-500">…</p>}>
         <Sources lang={lang} searchParams={searchParams} />
       </Suspense>
