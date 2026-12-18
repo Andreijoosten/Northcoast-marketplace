@@ -6,25 +6,26 @@
 
 export type Label = { en: string; es: string };
 
-export const towns: { code: string; label: Label; neighbourhoods: string[] }[] = [
+// lat/lng is the town centre, used on the map when a listing has no usable coordinates.
+export const towns: { code: string; label: Label; lat: number; lng: number; neighbourhoods: string[] }[] = [
   {
     code: "puerto-plata",
     label: { en: "Puerto Plata", es: "Puerto Plata" },
-    neighbourhoods: ["Centro", "Costambar", "Cofresí", "Playa Dorada", "Torre Alta", "Muñoz"],
+    lat: 19.7934, lng: -70.6884, neighbourhoods: ["Centro", "Costambar", "Cofresí", "Playa Dorada", "Torre Alta", "Muñoz"],
   },
   {
     code: "sosua",
     label: { en: "Sosúa", es: "Sosúa" },
-    neighbourhoods: ["El Batey", "Los Charamicos", "Sea Horse Ranch", "Perla Marina", "Pedro Clisante", "Sosúa Abajo"],
+    lat: 19.7525, lng: -70.5180, neighbourhoods: ["El Batey", "Los Charamicos", "Sea Horse Ranch", "Perla Marina", "Pedro Clisante", "Sosúa Abajo"],
   },
   {
     code: "cabarete",
     label: { en: "Cabarete", es: "Cabarete" },
-    neighbourhoods: ["Centro", "Kite Beach", "Encuentro", "Callejón de la Loma", "Perla Marina", "Sabaneta"],
+    lat: 19.7495, lng: -70.4100, neighbourhoods: ["Centro", "Kite Beach", "Encuentro", "Callejón de la Loma", "Perla Marina", "Sabaneta"],
   },
-  { code: "montellano", label: { en: "Montellano", es: "Montellano" }, neighbourhoods: [] },
-  { code: "rio-san-juan", label: { en: "Río San Juan", es: "Río San Juan" }, neighbourhoods: [] },
-  { code: "gaspar-hernandez", label: { en: "Gaspar Hernández", es: "Gaspar Hernández" }, neighbourhoods: [] },
+  { code: "montellano", label: { en: "Montellano", es: "Montellano" }, lat: 19.7375, lng: -70.5956, neighbourhoods: [] },
+  { code: "rio-san-juan", label: { en: "Río San Juan", es: "Río San Juan" }, lat: 19.6426, lng: -70.0767, neighbourhoods: [] },
+  { code: "gaspar-hernandez", label: { en: "Gaspar Hernández", es: "Gaspar Hernández" }, lat: 19.6278, lng: -70.2780, neighbourhoods: [] },
 ];
 
 export const dealTypes = {
