@@ -13,10 +13,12 @@ import {
   townLabel,
 } from "@/config/listing-options";
 import { Gallery } from "@/components/Gallery";
+import { LocationMap } from "@/components/LocationMap";
 import { Price } from "@/components/Price";
 import { TitleBadge } from "@/components/TitleBadge";
 import { getDictionary, hasLocale, pick, type Locale } from "@/i18n";
 import { getListing } from "@/lib/data";
+import { mapPoint } from "@/lib/geo";
 import { cleanPhone, formatArea, formatDate, formatMoney, formatNumber, m2ToTareas } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 
@@ -66,8 +68,7 @@ async function ListingContent({ params }: { params: PageProps<"/[lang]/listings/
   const url = `${siteUrl}/${lang}/listings/${listing.id}`;
   const whatsapp = cleanPhone(listing.contact_whatsapp || listing.owner?.whatsapp || brand.contactWhatsApp);
   const yesNo = (v: boolean | null) => (v == null ? L.notStated : v ? L.yes : L.no);
-  const hasCoords = listing.lat != null && listing.lng != null;
-  const d = listing.location_approximate ? 0.01 : 0.004;
+  const point = mapPoint(listing);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -171,16 +172,21 @@ async function ListingContent({ params }: { params: PageProps<"/[lang]/listings/
             </section>
           )}
 
-          {hasCoords && (
+          {point && (
             <section>
               <h2 className="text-lg font-semibold">{L.location}</h2>
-              <iframe
-                title={L.location}
-                className="mt-2 h-72 w-full rounded-xl border border-slate-200"
-                loading="lazy"
-                src={`https://www.openstreetmap.org/export/embed.html?bbox=${listing.lng! - d},${listing.lat! - d},${listing.lng! + d},${listing.lat! + d}&layer=mapnik${listing.location_approximate ? "" : `&marker=${listing.lat},${listing.lng}`}`}
-              />
-              {listing.location_approximate && <p className="mt-1 text-xs text-slate-500">{L.approxLocation}</p>}
+              <LocationMap point={point} kind={point.kind} label={L.location} className="mt-2 h-72 w-full" />
+              <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2 text-xs text-slate-500">
+                <p>{point.kind === "exact" ? "" : point.kind === "area" ? L.approxLocation : L.townLocation}</p>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${point.lat},${point.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-brand-700 hover:underline"
+                >
+                  {L.openInGoogleMaps} ↗
+                </a>
+              </div>
             </section>
           )}
         </div>

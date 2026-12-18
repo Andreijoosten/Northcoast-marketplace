@@ -12,7 +12,9 @@ import {
   towns,
 } from "@/config/listing-options";
 import { getDictionary, type Locale } from "@/i18n";
+import { inNorthCoast, parseCoords, townCenter } from "@/lib/geo";
 import type { ListingWithPhotos } from "@/lib/types";
+import { LocationMap } from "./LocationMap";
 import { PhotoUploader } from "./PhotoUploader";
 
 function Section({ title, help, children }: { title: string; help?: string; children: ReactNode }) {
@@ -50,11 +52,49 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
   const l = listing;
   const busy = saving || uploading;
 
+  const [paste, setPaste] = useState("");
+  const [locNote, setLocNote] = useState("");
+
+  const latN = Number(lat.replace(",", "."));
+  const lngN = Number(lng.replace(",", "."));
+  const hasPin = lat.trim() !== "" && lng.trim() !== "" && Number.isFinite(latN) && Number.isFinite(lngN);
+  const outside = hasPin && !inNorthCoast(latN, lngN);
+  const pin = hasPin && !outside ? { lat: latN, lng: lngN } : null;
+  // With no pin yet, centre the map on the chosen town so it is quick to find the spot.
+  const mapCentre = pin ?? townCenter(town);
+
+  function setPoint(p: { lat: number; lng: number }) {
+    setLat(p.lat.toFixed(6));
+    setLng(p.lng.toFixed(6));
+  }
+
   function useMyLocation() {
-    navigator.geolocation?.getCurrentPosition((pos) => {
-      setLat(pos.coords.latitude.toFixed(6));
-      setLng(pos.coords.longitude.toFixed(6));
-    });
+    setLocNote("");
+    if (!navigator.geolocation) return setLocNote(t.locationFailed);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setPoint({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        // Laptops often only know the internet provider's address, which in the DR is usually Santo Domingo.
+        if (pos.coords.accuracy > 200) {
+          setLocNote(t.locationRough.replace("{km}", String(Math.max(1, Math.round(pos.coords.accuracy / 1000)))));
+        }
+      },
+      () => setLocNote(t.locationFailed),
+      { enableHighAccuracy: true, timeout: 15000 },
+    );
+  }
+
+  function onPaste(value: string) {
+    setPaste(value);
+    const p = parseCoords(value);
+    if (p) {
+      setPoint(p);
+      setLocNote("");
+    } else if (value.trim()) {
+      setLocNote(t.pasteNotFound);
+    } else {
+      setLocNote("");
+    }
   }
 
   const numberInput = (name: string, value: number | null | undefined, step = "1") => (
@@ -109,10 +149,49 @@ export function ListingForm({ lang, userId, listing }: { lang: Locale; userId: s
           </Field>
         </div>
         <p className="text-xs text-slate-500">{t.coordsHelp}</p>
+        <div className="space-y-2">
+          <p className="text-sm text-slate-700">{t.mapHelp}</p>
+          <LocationMap
+            point={mapCentre}
+            kind={pin ? "exact" : "town"}
+            onPick={(p) => {
+              setPoint(p);
+              setLocNote("");
+            }}
+            label={t.stepWhere}
+            className="h-80 w-full"
+          />
+        </div>
+        <Field label={t.pasteLink} htmlFor="coords_paste">
+          <input
+            id="coords_paste"
+            value={paste}
+            onChange={(e) => onPaste(e.target.value)}
+            placeholder={t.pastePlaceholder}
+            className="input"
+            autoComplete="off"
+          />
+        </Field>
+        {outside && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">⚠️ {t.outsideRegion}</p>}
+        {locNote && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{locNote}</p>}
         <div className="flex flex-wrap items-center gap-4">
           <button type="button" onClick={useMyLocation} className="btn-secondary">
             📍 {t.useMyLocation}
           </button>
+          {hasPin && (
+            <button
+              type="button"
+              onClick={() => {
+                setLat("");
+                setLng("");
+                setPaste("");
+                setLocNote("");
+              }}
+              className="text-sm text-slate-600 underline"
+            >
+              {t.clearPin}
+            </button>
+          )}
           <label className="flex items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" name="location_approximate" defaultChecked={l?.location_approximate ?? true} />
             {t.approximate}

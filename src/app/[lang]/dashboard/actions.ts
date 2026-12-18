@@ -16,6 +16,7 @@ import {
 import { hasLocale, getDictionary } from "@/i18n";
 import { LISTINGS_TAG } from "@/lib/data";
 import { toUsd } from "@/lib/format";
+import { inNorthCoast } from "@/lib/geo";
 import { PHOTO_BUCKET } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -63,11 +64,11 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
   if (me?.suspended) return { error: getDictionary(lang).dashboard.suspendedNotice };
 
   const id = str(fd, "id");
-  let town = towns.find((x) => x.code === str(fd, "town"));
+  let town: { code: string } | undefined = towns.find((x) => x.code === str(fd, "town"));
   // An imported listing may keep a town that is not on our list yet.
   if (!town && id && str(fd, "town")) {
     const { data: cur } = await supabase.from("listings").select("town").eq("id", id).eq("owner_id", user.id).maybeSingle();
-    if (cur?.town && cur.town === str(fd, "town")) town = { code: cur.town, label: { en: cur.town, es: cur.town }, neighbourhoods: [] };
+    if (cur?.town && cur.town === str(fd, "town")) town = { code: cur.town };
   }
   const price = numOrNull(fd, "price");
   const currency = str(fd, "currency") === "DOP" ? "DOP" : "USD";
@@ -96,8 +97,9 @@ export async function saveListing(_prev: FormState, fd: FormData): Promise<FormS
     price_negotiable: fd.get("price_negotiable") === "on",
     town: town.code,
     neighbourhood: neighbourhood || null,
-    lat: lat != null && lng != null ? lat : null,
-    lng: lat != null && lng != null ? lng : null,
+    // Points outside the North Coast (often a laptop's rough "current location") are dropped.
+    lat: lat != null && lng != null && inNorthCoast(lat, lng) ? lat : null,
+    lng: lat != null && lng != null && inNorthCoast(lat, lng) ? lng : null,
     location_approximate: fd.get("location_approximate") === "on",
     bedrooms: intOrNull(fd, "bedrooms"),
     bathrooms: numOrNull(fd, "bathrooms"),
